@@ -46,7 +46,7 @@ body {
 
 a { color: var(--accent); text-underline-offset: 0.16em; }
 a:hover { text-decoration-thickness: 2px; }
-a:focus-visible, summary:focus-visible {
+a:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
@@ -357,18 +357,12 @@ h2 + .group { margin-top: 0; }
 .row .links { margin: 0; padding: 0; flex-direction: column; align-items: flex-start; }
 .group + p { max-width: var(--text); }
 
-.private {
-  margin: 1.5rem 0 0;
-  color: var(--muted);
-  font-size: 0.95rem;
+.inquiries {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 2rem;
 }
-.private summary { cursor: pointer; color: var(--muted); width: fit-content; }
-.private summary:hover { color: var(--ink); }
-.private ul { margin: 0.55rem 0 0; padding-left: 1.15rem; }
-.private li { margin: 0.35rem 0; }
-.private li strong { color: var(--ink); font-weight: 650; }
-
-.contact-line { font-size: 1.15rem; max-width: var(--text); }
+.inquiries p { margin: 0.6rem 0; }
 
 footer {
   margin-top: 4.5rem;
