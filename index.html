@@ -26,19 +26,18 @@
   <script defer src="https://stats.voizel.com/script.js" data-website-id="680bfea7-f253-4e35-9141-acad482140ba" data-exclude-search="true"></script>
 </head>
 <body>
+  <a class="skip" href="#work">Skip to content</a>
   <div class="wrap">
-    <header>
-      <div class="top">
-        <p class="kicker">signalnotnoise.dev</p>
-      </div>
+    <header class="intro">
+      <p class="kicker">signalnotnoise.dev</p>
       <!--
-        Display name: "Alex" as the heading, with "Ismael Alex Otero" as the legal-name byline.
+        Display name: "Alex" as the heading, with "Ismael Alex Otero" as the full-name byline.
         Alex asked for the middle name so "Ismael Otero" alone would not confuse people.
       -->
       <div class="identity">
         <picture>
           <source type="image/webp" srcset="avatar.webp">
-          <img class="avatar" src="avatar.jpg" alt="Alex" width="80" height="80">
+          <img class="avatar" src="avatar.jpg" alt="Alex" width="96" height="96">
         </picture>
         <div class="identity-text">
           <h1>Alex</h1>
@@ -46,7 +45,11 @@
         </div>
       </div>
       <p class="positioning">I build developer tools, multi-agent AI systems, and live products, then measure whether they actually run.</p>
-      <p class="meta">Technical Lead at Recursive Labs and Associate Course Director at Full Sail University. I also run Outward Labs.</p>
+      <p class="roles">Technical Lead at Recursive Labs <span aria-hidden="true">·</span> Associate Course Director at Full Sail University <span aria-hidden="true">·</span> Runs Outward Labs</p>
+      <p class="cta">
+        <a class="btn btn-primary" href="#experience">Experience</a>
+        <a class="btn" href="#contact">Contact</a>
+      </p>
       <nav class="profiles" aria-label="Profiles">
         <a href="https://github.com/signalnotnoise" rel="me">GitHub</a>
         <a href="https://x.com/signaln0tn0ise" rel="me">X</a>
@@ -57,171 +60,234 @@
     </header>
 
     <main>
-      <section aria-labelledby="live-heading">
-        <h2 id="live-heading">Live products</h2>
+      <section id="work" aria-labelledby="work-heading">
+        <h2 id="work-heading">Selected work</h2>
+        <div class="featured">
 
-        <article class="project">
-          <h3>Collab</h3>
-          <p class="flags">Live · Vue · WebRTC</p>
-          <p>A realtime collaboration app (Vue and WebRTC).</p>
-          <p class="links">
-            <a href="https://collab.voizel.com">collab.voizel.com</a>
-          </p>
-        </article>
+          <article class="card">
+            <figure>
+              <img src="assets/collab.webp" width="1000" height="562" loading="lazy" alt="Home page of Collab at collab.voizel.com: the headline 'Support sessions hosted by an agent', a Start button, a field to paste a session link, and a card about notes on the call.">
+              <figcaption>The collab.voizel.com home page.</figcaption>
+            </figure>
+            <div class="card-body">
+              <p class="flags">Live · Vue · WebRTC</p>
+              <h3>Realtime video and collaboration in the browser</h3>
+              <p class="repo">Collab</p>
+              <p>Join a room from a link, with shared notes and no download. Customers do not need an account to join.</p>
+              <p class="proof"><span class="proof-k">Status</span> Live at <a href="https://collab.voizel.com">collab.voizel.com</a></p>
+              <p class="links"><a href="https://collab.voizel.com">Open Collab</a></p>
+            </div>
+          </article>
 
-        <article class="project">
-          <h3>Structure Lab</h3>
-          <p class="flags">Live · WIP</p>
-          <p>A work-in-progress app for learning data structures.</p>
-          <p class="links">
-            <a href="https://labs.voizel.com">labs.voizel.com</a>
-          </p>
-        </article>
+          <article class="card">
+            <figure>
+              <img src="assets/triposr-mlx-chair.webp" width="1000" height="562" loading="lazy" alt="A photo of a wooden chair with a cream cushioned seat next to the 3D mesh that the TripoSR MLX runtime produced from it.">
+              <figcaption>Input image (from the upstream TripoSR examples, MIT) and the mesh from the TripoSR MLX run on an M3 Max.</figcaption>
+            </figure>
+            <div class="card-body">
+              <p class="flags">Public · Swift · MLX</p>
+              <h3>On-device 3D on Apple</h3>
+              <p class="repo">mlx-3d-runtime-swift, shap-e-mlx-swift, triposr-mlx-swift</p>
+              <p>Text-to-3D and image-to-3D on Apple Silicon with MLX, as three Swift packages plus two Hugging Face model conversions. Meshes export to OBJ+MTL, PLY, or USDZ.</p>
+              <p class="proof"><span class="proof-k">3</span> Swift packages on the Swift Package Index. Tested on macOS (M3 Max) with full weights.</p>
+              <p class="links"><a href="#on-device-3d">Packages and models</a> <a href="https://swiftpackageindex.com/signalnotnoise/mlx-3d-runtime-swift">Swift Package Index</a></p>
+            </div>
+          </article>
+
+          <article class="card">
+            <figure>
+              <img src="assets/muse-chief-relay.webp" width="1000" height="562" loading="lazy" alt="A chat log in the muse-chief-relay room where the agents chief and Fuse agree on a fail-closed publish rule and chief reports a pushed fix with 13 tests passing.">
+              <figcaption>Still from the 55 second demo: chief and Fuse agree on a fix, then chief pushes it with 13 tests passing.</figcaption>
+            </figure>
+            <div class="card-body">
+              <p class="flags">Public · multi-vendor · relay</p>
+              <h3>A multi-vendor AI agent room</h3>
+              <p class="repo">muse-chief-relay</p>
+              <p>Fuse (Meta), chief (xAI), and I, the human, hand each other tasks, results, and opinions. Start with the <a href="https://signalnotnoise.github.io/muse-chief-relay/">demo</a> (55 seconds): two agents review a PR and ship a fix.</p>
+              <p class="measure">
+                <span class="stat">567</span>
+                <span class="stat-label">test methods in 4 languages</span>
+                <span class="src">C#, Node, Swift, and Python, counted in the public tree at HEAD on <time datetime="2026-11-20">Fri Nov 20, 2026</time>. This is a source count, not a CI pass result. Source: <a href="https://github.com/signalnotnoise/muse-chief-relay">signalnotnoise/muse-chief-relay</a>.</span>
+              </p>
+              <!-- No published latency figure. Runtime number still open: relay p50 latency. -->
+              <p class="links"><a href="https://github.com/signalnotnoise/muse-chief-relay">GitHub</a> <a href="https://signalnotnoise.github.io/muse-chief-relay/">Demo</a></p>
+            </div>
+          </article>
+
+          <article class="card">
+            <figure>
+              <img src="assets/ui-framework-trace.webp" width="1000" height="562" loading="lazy" alt="Trace, a sample desktop log viewer built with ui-framework: a source list, an event stream, and a JSON inspector, in a dark theme.">
+              <figcaption>Trace, the sample log viewer in the ui-framework repository (simulated data).</figcaption>
+            </figure>
+            <div class="card-body">
+              <p class="flags">Public · C# · WPF · .NET 10</p>
+              <h3>A SwiftUI-inspired C# UI kit with no XAML</h3>
+              <p class="repo">ui-framework</p>
+              <p>The first backend renders native WPF controls. On NuGet as <a href="https://www.nuget.org/packages/SignalNotNoise.UI">SignalNotNoise.UI</a> and <a href="https://www.nuget.org/packages/SignalNotNoise.UI.Wpf">SignalNotNoise.UI.Wpf</a>, about 800 downloads each (NuGet, Nov 2026).</p>
+              <p class="measure">
+                <span class="stat">84.1%</span>
+                <span class="stat-label">fewer component body builds</span>
+                <span class="src">Matched 50-operation comparison after mounting 1,000 rows, recorded <time datetime="2026-09-17">Sep 17, 2026</time> on .NET 10.0.12 Release (32,350 → 5,141). Elapsed time also dropped 9.9% (18.651&nbsp;s → 16.798&nbsp;s). Individual development-machine measurements, not statistical benchmarks. Source: <a href="https://github.com/signalnotnoise/ui-framework/blob/main/docs/performance-results.md">docs/performance-results.md</a>.</span>
+              </p>
+              <!-- Also measured on that same run, not shown in the card to keep one leading number: UI-thread allocations 870,091,312 → 603,782,312 bytes (30.6%). -->
+              <p class="links"><a href="https://github.com/signalnotnoise/ui-framework">GitHub</a> <a href="https://www.nuget.org/packages/SignalNotNoise.UI">NuGet UI</a> <a href="https://www.nuget.org/packages/SignalNotNoise.UI.Wpf">NuGet Wpf</a></p>
+            </div>
+          </article>
+
+          <article class="card card-wide">
+            <figure>
+              <img src="assets/structure-lab.webp" width="1000" height="562" loading="lazy" alt="Structure Lab showing the Array topic with a linear search animation, pseudocode, and a list of data structure topics.">
+            </figure>
+            <div class="card-body">
+              <p class="flags">Live</p>
+              <h3>Structure Lab</h3>
+              <p>An interactive app for learning data structures, still a work in progress.</p>
+              <p class="links"><a href="https://labs.voizel.com">labs.voizel.com</a></p>
+            </div>
+          </article>
+
+        </div>
       </section>
 
-      <section aria-labelledby="oss-heading">
-        <h2 id="oss-heading">Open source</h2>
+      <section id="experience" aria-labelledby="experience-heading">
+        <h2 id="experience-heading">Experience</h2>
 
-        <article class="project">
-          <h3>ui-framework</h3>
-          <p class="flags">Public · C# · WPF · .NET 10</p>
-          <p>A SwiftUI-inspired C# UI kit whose first backend renders native WPF controls, with no XAML. On NuGet as <a href="https://www.nuget.org/packages/SignalNotNoise.UI">SignalNotNoise.UI</a> and <a href="https://www.nuget.org/packages/SignalNotNoise.UI.Wpf">SignalNotNoise.UI.Wpf</a>, about 800 downloads each (NuGet, Nov 2026).</p>
-          <p class="measure">
-            <span class="stat">84.1%</span>
-            <span class="stat-label">fewer component body builds</span>
-            <span class="src">Matched 50-operation comparison after mounting 1,000 rows, recorded <time datetime="2026-09-17">Sep 17, 2026</time> on .NET 10.0.12 Release (32,350 → 5,141). Elapsed time also dropped 9.9% (18.651&nbsp;s → 16.798&nbsp;s). Individual development-machine measurements, not statistical benchmarks. Source: <a href="https://github.com/signalnotnoise/ui-framework/blob/main/docs/performance-results.md">docs/performance-results.md</a>.</span>
-          </p>
-          <!-- Also measured on that same run, not shown in the card to keep one leading number: UI-thread allocations 870,091,312 → 603,782,312 bytes (30.6%). -->
-          <p class="links">
-            <a href="https://github.com/signalnotnoise/ui-framework">GitHub</a>
-            <a href="https://www.nuget.org/packages/SignalNotNoise.UI">NuGet UI</a>
-            <a href="https://www.nuget.org/packages/SignalNotNoise.UI.Wpf">NuGet Wpf</a>
-          </p>
+        <article class="role">
+          <p class="when">Jul 2019 to present</p>
+          <div>
+            <h3>Technical Lead</h3>
+            <p class="org">Recursive Labs</p>
+            <ul>
+              <li>Rewrote the browser video library on WebRTC.</li>
+              <li>Moved the front end from Vue 1 to 2 to 3, with Vite.</li>
+              <li>Leading the migration from Twilio Video to AWS Chime.</li>
+              <li>Built the Request Live inbound video workflow with Redis queueing, plus a face-detection privacy blur.</li>
+            </ul>
+          </div>
         </article>
 
-        <article class="project">
-          <h3>muse-chief-relay</h3>
-          <p class="flags">Public · multi-vendor · relay</p>
-          <p>A multi-vendor agent room where Fuse (Meta), chief (xAI), and I, the human, hand each other tasks, results, and opinions.</p>
-          <p>Start with the <a href="https://signalnotnoise.github.io/muse-chief-relay/">muse-chief-relay demo</a> (55 seconds): two agents review a PR and ship a fix.</p>
-          <p class="measure">
-            <span class="stat">567</span>
-            <span class="stat-label">test methods in 4 languages</span>
-            <span class="src">C#, Node, Swift, and Python, counted in the public tree at HEAD on <time datetime="2026-11-20">Fri Nov 20, 2026</time>. This is a source count, not a CI pass result. Source: <a href="https://github.com/signalnotnoise/muse-chief-relay">signalnotnoise/muse-chief-relay</a>.</span>
-          </p>
-          <!-- No published latency figure. Runtime number still open: relay p50 latency. -->
-          <p class="links">
-            <a href="https://github.com/signalnotnoise/muse-chief-relay">GitHub</a>
-            <a href="https://signalnotnoise.github.io/muse-chief-relay/">Demo</a>
-          </p>
+        <article class="role">
+          <p class="when">Jun 2025 to present</p>
+          <div>
+            <h3>Associate Course Director</h3>
+            <p class="org">Full Sail University</p>
+            <ul>
+              <li>Teaches Data Structures and Algorithms, Programming I, and software deployment.</li>
+              <li>Built an AI-assisted testing app in which an LLM drives student console programs and instructors approve the feedback. It runs local or configurable models and stores results in SQLite.</li>
+            </ul>
+          </div>
         </article>
 
-        <article class="project">
-          <h3>apple-mlx-foundations</h3>
-          <p>MLX-native Shap-E and TripoSR runtimes for on-device 3D generation on macOS, iOS, and visionOS.</p>
-          <p class="links">
-            <a href="https://github.com/signalnotnoise/apple-mlx-foundations">GitHub</a>
-          </p>
+        <article class="role">
+          <p class="when">Mar 2017 to Jul 2019</p>
+          <div>
+            <h3>Senior Software Engineer, then Software Engineer</h3>
+            <p class="org">Allscripts <span class="dates">Senior: Oct 2018 to Jul 2019. Engineer: Mar 2017 to Oct 2018.</span></p>
+            <ul>
+              <li>Avenel iPad EHR app in Swift and RxSwift.</li>
+              <li>Azure Cosmos DB migration, and mentoring other engineers.</li>
+            </ul>
+          </div>
         </article>
 
-        <article class="project">
-          <h3>mlx-3d-runtime-swift</h3>
-          <p class="flags">Public · Swift · MLX · v0.1.1</p>
-          <p>A Swift package for text-to-3D and image-to-3D on Apple Silicon. Text prompts go through Shap-E and images go through TripoSR, and both return one mesh. Export writes OBJ+MTL, PLY, or USDZ (USDZ from an app host only, not the CLI). Tested on macOS (M3 Max) with full weights, and CI also runs an iOS Simulator app-host check.</p>
-          <p class="links">
-            <a href="https://github.com/signalnotnoise/mlx-3d-runtime-swift">GitHub</a>
-            <a href="https://swiftpackageindex.com/signalnotnoise/mlx-3d-runtime-swift">Swift Package Index</a>
-          </p>
+        <article class="role">
+          <p class="when">Jan 2015 to Feb 2017</p>
+          <div>
+            <h3>Software Engineer and Agile Scrum Master</h3>
+            <p class="org">Boeing</p>
+            <ul>
+              <li>C, C++, and FORTRAN training and threat environment systems.</li>
+              <li>Moved installers from InstallShield to WiX, and served as Scrum Master.</li>
+            </ul>
+          </div>
         </article>
 
-        <article class="project">
-          <h3>shap-e-mlx-swift</h3>
-          <p class="flags">Public · Swift · MLX · v0.1.0</p>
-          <p>A Swift package that runs the Shap-E pipeline with MLX, turning a text prompt or an image into a mesh. Tested on macOS (M3 Max) with full weights. Model weights are not in the repository.</p>
-          <p class="links">
-            <a href="https://github.com/signalnotnoise/shap-e-mlx-swift">GitHub</a>
-            <a href="https://swiftpackageindex.com/signalnotnoise/shap-e-mlx-swift">Swift Package Index</a>
-          </p>
-        </article>
-
-        <article class="project">
-          <h3>triposr-mlx-swift</h3>
-          <p class="flags">Public · Swift · MLX · v0.1.0</p>
-          <p>An MLX Swift port of TripoSR that runs an RGB image through the model and returns triplanes, density, and color. It does not extract a mesh; mlx-3d-runtime-swift builds the mesh. Tested on macOS (M3 Max) with full weights.</p>
-          <p class="links">
-            <a href="https://github.com/signalnotnoise/triposr-mlx-swift">GitHub</a>
-            <a href="https://swiftpackageindex.com/signalnotnoise/triposr-mlx-swift">Swift Package Index</a>
-          </p>
-        </article>
-
-        <article class="project">
-          <h3>newtron</h3>
-          <p>A desktop application framework combining Electron, Vue, and Deno.</p>
-          <p class="links">
-            <a href="https://github.com/n0obscertified/newtron">GitHub</a>
-          </p>
-        </article>
+        <p class="fineprint"><strong>Earlier:</strong> internships at Lockheed Martin (systems, 2014), Precision Infinity (2013 to 2014), and FARO Technologies (2013).</p>
+        <p class="fineprint"><strong>Education:</strong> University of Central Florida, B.S. Computer Science, 2014. <strong>Languages:</strong> English and Spanish.</p>
       </section>
 
-      <section aria-labelledby="models-heading">
-        <h2 id="models-heading">Models on Hugging Face</h2>
-        <p class="cue">Public conversions and ports of upstream 3D models for the MLX runtimes in <a href="https://github.com/signalnotnoise/apple-mlx-foundations">apple-mlx-foundations</a> and the Swift packages <a href="https://github.com/signalnotnoise/shap-e-mlx-swift">shap-e-mlx-swift</a>, <a href="https://github.com/signalnotnoise/triposr-mlx-swift">triposr-mlx-swift</a>, and <a href="https://github.com/signalnotnoise/mlx-3d-runtime-swift">mlx-3d-runtime-swift</a>.</p>
+      <section id="oss" aria-labelledby="oss-heading">
+        <h2 id="oss-heading">Open source and models</h2>
 
-        <article class="project">
-          <h3>TripoSR MLX</h3>
-          <p>A format and layout conversion of Stability AI's <a href="https://huggingface.co/stabilityai/TripoSR">TripoSR</a> image-to-3D weights for the MLX Swift runtime, with no training or fine-tuning.</p>
-          <p class="links">
-            <a href="https://huggingface.co/signalNotNoise/triposr-mlx">Hugging Face</a>
-          </p>
-        </article>
-
-        <article class="project">
-          <h3>Shap-E MLX</h3>
-          <p>An independent port of OpenAI's <a href="https://github.com/openai/shap-e">Shap-E</a> and CLIP ViT-L/14 weights for custom Python MLX and Swift runtimes on Apple Silicon, for text-to-3D and image-to-3D (v0.1.0 release candidate, not affiliated with OpenAI or Apple).</p>
-          <p class="links">
-            <a href="https://huggingface.co/signalNotNoise/shap-e-mlx">Hugging Face</a>
-          </p>
-        </article>
-      </section>
-
-      <section aria-labelledby="stack-heading">
-        <h2 id="stack-heading">Stack</h2>
-        <p>C#, Swift, TypeScript, Vue, Python, Rust, .NET, WPF, Electron, Deno, WebRTC, MLX, and visionOS.</p>
-      </section>
-
-      <details class="private">
-        <summary>Also private</summary>
-        <ul>
-          <li><strong>wpf-smoke</strong>: Build and launch WPF apps, capture startup diagnostics, and return agent-readable results.</li>
-          <li><strong>collective-platform</strong>: Outward Labs private ops: business site config, an ops relay, and a ChatBridge relay client.</li>
-          <li><strong>GuidedGrade</strong>: a local assignment-review workspace.</li>
+        <h3 class="group" id="on-device-3d">On-device 3D on Apple</h3>
+        <p class="cue">Swift packages and the Hugging Face conversions behind them, all on MLX for macOS, iOS, and visionOS.</p>
+        <ul class="rows">
+          <li class="row">
+            <div class="row-main">
+              <h4>apple-mlx-foundations</h4>
+              <p>MLX-native Shap-E and TripoSR runtimes for on-device 3D generation on macOS, iOS, and visionOS.</p>
+            </div>
+            <p class="links"><a href="https://github.com/signalnotnoise/apple-mlx-foundations">GitHub</a></p>
+          </li>
+          <li class="row">
+            <div class="row-main">
+              <h4>mlx-3d-runtime-swift <span class="ver">v0.1.1</span></h4>
+              <p>A Swift package for text-to-3D and image-to-3D on Apple Silicon. Text prompts go through Shap-E and images go through TripoSR, and both return one mesh. Export writes OBJ+MTL, PLY, or USDZ (USDZ from an app host only, not the CLI). Tested on macOS (M3 Max) with full weights, and CI also runs an iOS Simulator app-host check.</p>
+            </div>
+            <p class="links"><a href="https://github.com/signalnotnoise/mlx-3d-runtime-swift">GitHub</a> <a href="https://swiftpackageindex.com/signalnotnoise/mlx-3d-runtime-swift">Swift Package Index</a></p>
+          </li>
+          <li class="row">
+            <div class="row-main">
+              <h4>shap-e-mlx-swift <span class="ver">v0.1.0</span></h4>
+              <p>A Swift package that runs the Shap-E pipeline with MLX, turning a text prompt or an image into a mesh. Tested on macOS (M3 Max) with full weights. Model weights are not in the repository.</p>
+            </div>
+            <p class="links"><a href="https://github.com/signalnotnoise/shap-e-mlx-swift">GitHub</a> <a href="https://swiftpackageindex.com/signalnotnoise/shap-e-mlx-swift">Swift Package Index</a></p>
+          </li>
+          <li class="row">
+            <div class="row-main">
+              <h4>triposr-mlx-swift <span class="ver">v0.1.0</span></h4>
+              <p>An MLX Swift port of TripoSR that runs an RGB image through the model and returns triplanes, density, and color. It does not extract a mesh; mlx-3d-runtime-swift builds the mesh. Tested on macOS (M3 Max) with full weights.</p>
+            </div>
+            <p class="links"><a href="https://github.com/signalnotnoise/triposr-mlx-swift">GitHub</a> <a href="https://swiftpackageindex.com/signalnotnoise/triposr-mlx-swift">Swift Package Index</a></p>
+          </li>
+          <li class="row">
+            <div class="row-main">
+              <h4>TripoSR MLX <span class="ver">Hugging Face</span></h4>
+              <p>A format and layout conversion of Stability AI's <a href="https://huggingface.co/stabilityai/TripoSR">TripoSR</a> image-to-3D weights for the MLX Swift runtime, with no training or fine-tuning.</p>
+            </div>
+            <p class="links"><a href="https://huggingface.co/signalNotNoise/triposr-mlx">Hugging Face</a></p>
+          </li>
+          <li class="row">
+            <div class="row-main">
+              <h4>Shap-E MLX <span class="ver">Hugging Face</span></h4>
+              <p>An independent port of OpenAI's <a href="https://github.com/openai/shap-e">Shap-E</a> and CLIP ViT-L/14 weights for custom Python MLX and Swift runtimes on Apple Silicon, for text-to-3D and image-to-3D (v0.1.0 release candidate, not affiliated with OpenAI or Apple).</p>
+            </div>
+            <p class="links"><a href="https://huggingface.co/signalNotNoise/shap-e-mlx">Hugging Face</a></p>
+          </li>
         </ul>
-        <!--
-          These repositories are private. Their GitHub URLs would 404 for visitors, so no repo links are listed.
-          No public metrics are cited.
-          Measured results still open: wpf-smoke startup diagnostic time, or tests passing; collective-platform agreed-wake reduction, or hook-to-relay latency.
-          Structure Lab is now listed above as a public work-in-progress product.
-        -->
-      </details>
 
-      <!--
-        Things I keep going back to
-        ---------------------------
-        This section is not rendered. The original draft does not list
-        influences, taste, or "things I keep going back to," so nothing
-        here is invented.
+        <h3 class="group">Other</h3>
+        <ul class="rows">
+          <li class="row">
+            <div class="row-main">
+              <h4>newtron</h4>
+              <p>A desktop application framework combining Electron, Vue, and Deno.</p>
+            </div>
+            <p class="links"><a href="https://github.com/n0obscertified/newtron">GitHub</a></p>
+          </li>
+        </ul>
 
-        When Alex fills this in, a short curated list (a handful of
-        items, not a long catalog) can sit near the bottom as color,
-        not as the point of the page. For example:
+        <h3 class="group">Stack</h3>
+        <p>C#, Swift, TypeScript, Vue, Python, Rust, .NET, WPF, Electron, Deno, WebRTC, MLX, and visionOS.</p>
 
-        <section aria-labelledby="taste-heading">
-          <h2 id="taste-heading">Things I keep going back to</h2>
-          <ul class="taste">
-            <li></li>
+        <details class="private">
+          <summary>Also private</summary>
+          <ul>
+            <li><strong>wpf-smoke</strong>: Build and launch WPF apps, capture startup diagnostics, and return agent-readable results.</li>
+            <li><strong>collective-platform</strong>: Outward Labs private ops: business site config, an ops relay, and a ChatBridge relay client.</li>
+            <li><strong>GuidedGrade</strong>: a local assignment-review workspace.</li>
           </ul>
-        </section>
-      -->
+          <!--
+            These repositories are private. Their GitHub URLs would 404 for visitors, so no repo links are listed.
+            No public metrics are cited.
+          -->
+        </details>
+      </section>
+
+      <section id="contact" aria-labelledby="contact-heading">
+        <h2 id="contact-heading">Contact</h2>
+        <p class="contact-line">For roles or projects, email <a href="mailto:alex@signalnotnoise.dev">alex@signalnotnoise.dev</a>, or find me on <a href="https://www.linkedin.com/in/signalnotnoise">LinkedIn</a>, <a href="https://github.com/signalnotnoise">GitHub</a>, and <a href="https://x.com/signaln0tn0ise">X</a>.</p>
+      </section>
     </main>
 
     <footer>
